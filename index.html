@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Spot Nutrition — What Your New Site Does (Premium)</title>
+<style>
+  :root{
+    --bg:#0b0c0f; --bg2:#101218; --card:#14161d; --line:#222633;
+    --gold:#e9c46a; --emerald:#2dd4a7; --txt:#f3f4f7; --mut:#9aa0b0;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --serif:"Georgia","Times New Roman",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:var(--font);overflow-x:hidden;line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  .demobar{background:linear-gradient(90deg,var(--gold),var(--emerald));color:#0b0c0f;text-align:center;font-weight:700;font-size:12px;letter-spacing:.5px;padding:8px}
+
+  .hero{position:relative;padding:74px 0 44px;text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(700px 400px at 80% -10%,rgba(233,196,106,.10),transparent 60%),
+    radial-gradient(600px 360px at 12% 30%,rgba(45,212,167,.08),transparent 60%)}
+  .tagpill{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);color:var(--mut);font-size:12px;letter-spacing:1px;padding:7px 15px;border-radius:30px;margin-bottom:22px}
+  .tagpill b{color:var(--emerald)}
+  .hero h1{position:relative;font-family:var(--serif);font-size:clamp(32px,5.4vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.5px}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p{position:relative;color:var(--mut);font-size:17px;max-width:560px;margin:18px auto 0}
+
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:50px 0;border-top:1px solid var(--line)}
+  .feat:nth-child(even) .copy{order:2}
+  .feat .num{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--emerald);text-transform:uppercase}
+  .feat h2{font-family:var(--serif);font-size:clamp(24px,4vw,34px);font-weight:700;margin:8px 0 12px}
+  .feat h2 em{font-style:italic;color:var(--gold)}
+  .feat p{color:var(--mut);font-size:15px;margin-bottom:18px}
+  .feat ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+  .feat li{font-size:14px;display:flex;gap:10px;align-items:flex-start}
+  .feat li b{color:var(--emerald);flex:none}
+  .btn{cursor:pointer;border:none;font-family:var(--font);font-weight:700;border-radius:8px;transition:.2s;font-size:14px}
+  .btn-g{background:var(--gold);color:#0b0c0f;padding:13px 24px}
+  .btn-g:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn-e{background:var(--emerald);color:#06251c;padding:13px 24px}
+  .btn-e:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:300px}
+
+  .phone{max-width:248px;margin:0 auto;background:#000;border-radius:30px;padding:12px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .phone .screen{background:var(--bg2);border-radius:22px;overflow:hidden;min-height:300px;display:flex;flex-direction:column}
+  .phone .bar{background:#0c0e13;padding:10px 14px;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+  .phone .bar .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+  .phone .feed{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .sms{background:var(--card);border:1px solid var(--line);border-radius:14px;border-top-left-radius:4px;padding:11px 13px;font-size:13px;line-height:1.45;max-width:92%;opacity:0;transform:translateY(8px);transition:.4s}
+  .sms.show{opacity:1;transform:none}
+  .sms .from{font-size:10px;letter-spacing:1px;color:var(--gold);font-weight:700;margin-bottom:4px}
+  .sms.em{border-color:rgba(45,212,167,.4)}
+
+  .cbody{height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;font-size:13px;margin-bottom:12px}
+  .msg{max-width:88%;padding:9px 13px;border-radius:14px;line-height:1.45}
+  .msg.bot{background:var(--bg2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.me{background:var(--gold);color:#0b0c0f;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+  .quick{display:flex;flex-wrap:wrap;gap:7px}
+  .quick button{background:var(--bg2);border:1px solid var(--line);color:var(--txt);font-size:12px;padding:7px 12px;border-radius:20px;cursor:pointer;font-family:var(--font);transition:.15s}
+  .quick button:hover{border-color:var(--gold);color:var(--gold)}
+
+  .stars{font-size:30px;letter-spacing:5px;text-align:center;margin:6px 0}
+  .stars .on{color:var(--gold)} .stars .off{color:var(--line)}
+  .rating{text-align:center;font-size:13px;color:var(--mut);margin-bottom:14px}
+  .rating b{color:var(--gold);font-size:20px;font-family:var(--serif)}
+  .rankrow{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;transition:.5s}
+  .rankrow.you{border-color:var(--gold);background:rgba(233,196,106,.08)}
+  .rankrow .pos{font-weight:700;color:var(--emerald);width:22px;font-family:var(--serif)}
+  .rankrow .nm{flex:1} .rankrow .nm b{color:var(--gold)}
+  .rankrow .st{color:var(--mut);font-size:12px}
+
+  .close{text-align:center;padding:60px 0 32px;border-top:1px solid var(--line);margin-top:20px}
+  .close h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:700}
+  .close h2 em{font-style:italic;color:var(--gold)}
+  .close p{color:var(--mut);max-width:480px;margin:14px auto 0;font-size:15px}
+  .footer{text-align:center;color:#566;font-size:12px;padding:24px 0}
+
+  @media(max-width:780px){.feat{grid-template-columns:1fr;gap:18px}.feat:nth-child(even) .copy{order:0}}
+</style>
+</head>
+<body>
+
+<div class="demobar">✦ PREMIUM CONCEPT WALKTHROUGH — built by EasyAiFlows · every panel is interactive</div>
+
+<header class="hero"><div class="wrap">
+  <span class="tagpill">✦ <b>The Spot Nutrition</b> · 1301 Waugh Dr, Houston</span>
+  <h1>A website that <em>sells</em> for you<br>and <em>rings your phone</em>.</h1>
+  <p>"Come in as a stranger, leave as a friend." Three things a crafted site does that your current page doesn't. Tap each panel — this is the real thing, working.</p>
+</div></header>
+
+<div class="wrap">
+
+  <!-- FEATURE 1 -->
+  <div class="feat">
+    <div class="copy">
+      <div class="num">01 — Smart Ordering</div>
+      <h2>Orders arrive <em>on your phone</em>.</h2>
+      <p>A customer builds their drink online and orders. No new POS, no app to learn — the order lands as a text on your business or personal phone, instantly, and they get a confirmation back.</p>
+      <ul>
+        <li><b>—</b> Uses the phone you already carry</li>
+        <li><b>—</b> Automatic confirmation to the customer</li>
+        <li><b>—</b> One number, or split across your team</li>
+      </ul>
+      <button class="btn btn-g" onclick="sendOrder()">▶ Send a test order</button>
+    </div>
+    <div class="panel">
+      <div class="phone"><div class="screen">
+        <div class="bar"><span class="dot"></span> Messages · The Spot</div>
+        <div class="feed" id="orderFeed">
+          <div class="sms" id="o1"><div class="from">NEW ORDER · WEBSITE</div>🥤 <b>Pineapple Surprise Energy Tea</b><br>+ Aloe, + Collagen<br>Pickup: Waugh Dr · 4:15pm<br>Name: Marcus R.</div>
+          <div class="sms em" id="o2"><div class="from">AUTO-REPLY TO CUSTOMER</div>Thanks Marcus! 🙌 Your Pineapple Surprise is in. We'll text you when it's ready at Waugh Dr.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- FEATURE 2 -->
+  <div class="feat">
+    <div class="copy">
+      <div class="num">02 — 24/7 AI Consultant</div>
+      <h2>It answers <em>"what's good?"</em> while you work.</h2>
+      <p>The questions your team fields all day — best tea for energy, what's inside, how much protein — answered automatically at any hour, always ending in a recommendation.</p>
+      <ul>
+        <li><b>—</b> Knows the full menu, calories & ingredients</li>
+        <li><b>—</b> Recommends by goal: energy, slim, muscle</li>
+        <li><b>—</b> Turns browsers into orders</li>
+      </ul>
+      <p style="font-size:13px;color:var(--mut)">👉 Tap a question in the panel →</p>
+    </div>
+    <div class="panel">
+      <div class="cbody" id="cbody"><div class="msg bot">Welcome to The Spot. 👋 What are you working toward today?</div></div>
+      <div class="quick" id="quick"></div>
+    </div>
+  </div>
+
+  <!-- FEATURE 3 -->
+  <div class="feat">
+    <div class="copy">
+      <div class="num">03 — Review Booster</div>
+      <h2>More 5-star reviews, <em>higher on Google</em>.</h2>
+      <p>After a visit, the system texts happy customers a one-tap link to leave a Google review. More reviews lift you above the other nutrition clubs when people search "near me."</p>
+      <ul>
+        <li><b>—</b> Auto-asks after every order</li>
+        <li><b>—</b> One tap to Google for the customer</li>
+        <li><b>—</b> Climbs your local map ranking</li>
+      </ul>
+      <button class="btn btn-e" onclick="boost()">▶ Watch the ranking climb</button>
+    </div>
+    <div class="panel">
+      <div class="stars" id="stars"><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="off">★</span></div>
+      <div class="rating">Google rating: <b id="rateNum">4.1</b> · <span id="revCount">86</span> reviews</div>
+      <div id="ranks">
+        <div class="rankrow"><span class="pos">1</span><span class="nm">Houston Nutrition Co.</span><span class="st">4.6 ★</span></div>
+        <div class="rankrow"><span class="pos">2</span><span class="nm">Loaded Tea House</span><span class="st">4.3 ★</span></div>
+        <div class="rankrow you" id="youRow"><span class="pos" id="youPos">3</span><span class="nm"><b>The Spot Nutrition</b></span><span class="st" id="youSt">4.1 ★</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="close"><div class="wrap">
+  <h2>One site. <em>Three engines</em> working while you sleep.</h2>
+  <p>Built and managed by EasyAiFlows — done-for-you. This is a concept demo; the live build connects to your real phone, menu, and Google profile. Open Mon–Fri 7a–4p · Sat–Sun 10a–2p.</p>
+</div></div>
+<div class="footer">© 2026 · Concept for The Spot Nutrition Houston · built by EasyAiFlows · easyaiflows.com</div>
+
+<script>
+function sendOrder(){
+  document.getElementById('o1').classList.remove('show');
+  document.getElementById('o2').classList.remove('show');
+  setTimeout(()=>document.getElementById('o1').classList.add('show'),150);
+  setTimeout(()=>document.getElementById('o2').classList.add('show'),1100);
+}
+setTimeout(sendOrder,400);
+
+const replies={
+ "Most energy?":"Our <b>Energy Teas</b> ⚡ blend green & black tea, guarana + panax ginseng, B6 & B12. The <b>Pineapple Surprise</b> is a favorite. Want it sent to the club to order?",
+ "What's in the tea?":"Every <b>Energy Tea</b> 🍵 has green & black tea, panax ginseng, guarana extract, inositol, B6, B12, biotin & aloe vera. Clean energy, no crash.",
+ "Most protein?":"Our <b>Protein Packed Shakes</b> carry a minimum <b>24g protein</b> 💪. Want one baked from the GOOD EATS menu?",
+ "Best for weight loss?":"Pair an <b>Energy Tea</b> with a high-protein shake — full, fueled, burning clean. Want me to build the order?"
+};
+function loadQuick(){document.getElementById('quick').innerHTML=Object.keys(replies).map(q=>`<button onclick="ask('${q}')">${q}</button>`).join("")}
+function ask(q){
+  const cb=document.getElementById('cbody');
+  cb.innerHTML+=`<div class="msg me">${q}</div>`; cb.scrollTop=cb.scrollHeight;
+  setTimeout(()=>{cb.innerHTML+=`<div class="msg bot">${replies[q]}</div>`;cb.scrollTop=cb.scrollHeight;},500);
+}
+loadQuick();
+
+function boost(){
+  const stars=document.getElementById('stars'), rate=document.getElementById('rateNum'),
+        cnt=document.getElementById('revCount'), youSt=document.getElementById('youSt'),
+        youPos=document.getElementById('youPos'), youRow=document.getElementById('youRow'),
+        ranks=document.getElementById('ranks');
+  let n=86, r=4.1, pos=3;
+  const tick=setInterval(()=>{
+    n+=14; r=Math.min(4.9,+(r+0.11).toFixed(1));
+    cnt.textContent=n; rate.textContent=r.toFixed(1); youSt.textContent=r.toFixed(1)+' ★';
+    stars.innerHTML=[1,2,3,4,5].map(i=>r>=i-0.3?'<span class="on">★</span>':'<span class="off">★</span>').join('');
+    if(r>=4.4&&pos===3){pos=2;youPos.textContent='2';ranks.insertBefore(youRow,ranks.children[1]);}
+    if(r>=4.7&&pos===2){pos=1;youPos.textContent='1';ranks.insertBefore(youRow,ranks.children[0]);}
+    if(r>=4.9){clearInterval(tick);}
+  },420);
+}
+</script>
+</body>
+</html>
